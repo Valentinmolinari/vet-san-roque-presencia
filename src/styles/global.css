@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-salvia-50: #F0F5F2;
+  --color-salvia-100: #DCE8E1;
+  --color-salvia-300: #A8C4B5;
+  --color-salvia-500: #5A8B73;
+  --color-salvia-700: #3D6552;
+  --color-salvia-900: #2D4A3A;
+
+  --color-crema-50: #FCFAF5;
+  --color-crema-100: #F8F3E8;
+  --color-crema-200: #F0E9D8;
+  --color-crema-300: #E8E2D5;
+
+  --color-terra-400: #D4906F;
+  --color-terra-500: #C97B5A;
+  --color-terra-600: #B05A3E;
+
+  --color-warm-500: #6B6358;
+  --color-warm-700: #4A4339;
+
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}

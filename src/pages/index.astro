@@ -1,0 +1,404 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import StatItem from "../components/StatItem.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+
+const servicios = [
+  {
+    icon: "🩺",
+    title: "Consultas clínicas",
+    description:
+      "Atención general, controles de rutina y diagnóstico de enfermedades comunes. Lo cotidiano hecho con tiempo.",
+  },
+  {
+    icon: "💉",
+    title: "Vacunación y desparasitación",
+    description:
+      "Plan completo según la edad, raza y estilo de vida de cada mascota. Recordatorios automáticos para no olvidar fechas.",
+  },
+  {
+    icon: "✂️",
+    title: "Cirugías programadas",
+    description:
+      "Castraciones, esterilizaciones y cirugías de baja complejidad en nuestro quirófano propio, con anestesia segura.",
+  },
+  {
+    icon: "🛁",
+    title: "Peluquería y baños",
+    description:
+      "Servicio de estética para que tu mascota salga feliz, perfumada y prolija. Atendemos todas las razas.",
+  },
+  {
+    icon: "🔬",
+    title: "Análisis clínicos",
+    description:
+      "Análisis de sangre, orina y otros estudios necesarios para diagnósticos precisos y tratamientos certeros.",
+  },
+  {
+    icon: "🚨",
+    title: "Urgencias",
+    description:
+      "Horario extendido los sábados para situaciones que no pueden esperar al lunes. Atendemos rápido y con cuidado.",
+  },
+];
+const testimonios = [
+  {
+    quote:
+      "Llevamos a Luna desde cachorra. El equipo nos conoce, nos llama por nombre y nunca nos sentimos apurados. Recomendadísima.",
+    name: "Laura M.",
+    initial: "L",
+    context: "Mamá de Luna · Cliente hace 4 años",
+    avatarColor: "salvia" as const,
+  },
+  {
+    quote:
+      "Mi gato Otto es bravo y nunca se dejó tocar en ningún lado. En San Roque encontraron la forma. Magia.",
+    name: "Federico R.",
+    initial: "F",
+    context: "Papá de Otto",
+    avatarColor: "terra" as const,
+  },
+  {
+    quote:
+      "Operaron a mi perra de urgencia un sábado. Profesionales y humanos. No tengo palabras.",
+    name: "Carolina T.",
+    initial: "C",
+    context: "Mamá de Frida",
+    avatarColor: "warm" as const,
+  },
+];
+---
+
+<Layout>
+  <!-- HERO -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+    <p class="text-sm uppercase tracking-widest text-salvia-500 mb-6 font-semibold">
+      Veterinaria · La Plata
+    </p>
+
+    <h1
+      class="font-serif text-5xl md:text-6xl lg:text-7xl text-salvia-900 leading-[1.05] mb-8 max-w-4xl"
+    >
+      Cuidamos a quienes te <em class="text-terra-500 font-light">cuidan</em>.
+    </h1>
+
+    <p class="text-lg md:text-xl text-warm-500 leading-relaxed max-w-2xl mb-10">
+      En San Roque tu mascota tiene nombre, historia y un equipo que la atiende
+      como lo haríamos con la nuestra. 18 años cuidando a las familias de La Plata.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a
+        href="#contacto"
+        class="bg-salvia-500 text-crema-50 px-8 py-4 rounded-full font-semibold hover:bg-salvia-700 transition text-center"
+      >
+        Pedir un turno
+      </a>
+
+      <a
+        href="#servicios"
+        class="border border-salvia-700 text-salvia-700 px-8 py-4 rounded-full font-semibold hover:bg-salvia-700 hover:text-crema-50 transition text-center"
+      >
+        Ver servicios
+      </a>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section
+    id="servicios"
+    class="max-w-7xl mx-auto px-6 lg:px-12 py-24 border-t border-crema-300"
+  >
+    <SectionHeader
+      eyebrow="Lo que hacemos"
+      title="Todo lo que tu mascota necesita, en un <em class='text-terra-500 font-light italic'>solo lugar</em>."
+      subtitle="Desde el control de rutina hasta la cirugía especializada. Atendemos perros, gatos y animales pequeños con el mismo cuidado."
+    />
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        servicios.map((servicio) => (
+          <ServiceCard
+            icon={servicio.icon}
+            title={servicio.title}
+            description={servicio.description}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section
+    id="sobre"
+    class="max-w-7xl mx-auto px-6 lg:px-12 py-24 border-t border-crema-300"
+  >
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+      <div class="lg:col-span-7 order-2 lg:order-1">
+        <p class="text-sm uppercase tracking-widest text-salvia-500 font-semibold mb-6">
+          Quiénes somos
+        </p>
+
+        <h2 class="font-serif text-4xl md:text-5xl text-salvia-900 leading-[1.1] mb-8">
+          Una clínica pensada para que la visita
+          <em class="text-terra-500 font-light italic"> no sea un drama</em>.
+        </h2>
+
+        <div class="space-y-5 text-warm-700 text-lg leading-relaxed">
+          <p>
+            Sabemos que llevar a tu mascota al veterinario puede ser estresante —
+            para ella y para vos. Por eso diseñamos San Roque distinto: un
+            espacio amplio, una sala de espera tranquila, y un equipo que conoce
+            a cada paciente por su nombre.
+          </p>
+
+          <p>
+            Hace <strong class="text-salvia-900">18 años</strong> que cuidamos a
+            las mascotas de La Plata, y cada año entendemos un poco mejor cómo
+            hacerlo aún mejor.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 mt-12 pt-12 border-t border-crema-300">
+          <StatItem number="18" label="Años cuidando" />
+          <StatItem number="+5k" label="Mascotas atendidas" />
+          <StatItem number="3" label="Veterinarios" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 order-1 lg:order-2">
+        <div class="relative">
+          <div
+            class="absolute -top-4 -left-4 w-full h-full bg-salvia-100 rounded-2xl"
+            aria-hidden="true"
+          >
+          </div>
+
+          <img
+            src="/images/sobre-nosotros.jpg"
+            alt="Equipo de Veterinaria San Roque con una mascota"
+            class="relative rounded-2xl w-full h-[500px] object-cover shadow-lg"
+          />
+
+          <div
+            class="absolute -bottom-6 -right-6 bg-crema-50 border border-crema-300 rounded-xl px-6 py-4 shadow-xl max-w-[220px]"
+          >
+            <p class="font-serif text-2xl text-salvia-900 leading-tight mb-1">
+              Equipo San Roque
+            </p>
+            <p class="text-xs text-warm-500 uppercase tracking-wider">
+              Calle 50 · La Plata
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACEHOLDERS -->
+  <!-- TESTIMONIOS -->
+<section
+  id="testimonios"
+  class="bg-salvia-50/40 border-t border-crema-300"
+>
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+    <SectionHeader
+      eyebrow="Lo que dicen de nosotros"
+      title="Familias que ya nos <em class='text-terra-500 font-light italic'>eligieron</em>."
+      subtitle="Más de 5.000 mascotas atendidas y muchas familias que volvieron una y otra vez. Esto es lo que cuentan."
+      alignment="center"
+    />
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        testimonios.map((testimonio) => (
+          <TestimonialCard
+            quote={testimonio.quote}
+            name={testimonio.name}
+            initial={testimonio.initial}
+            context={testimonio.context}
+            avatarColor={testimonio.avatarColor}
+          />
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-16 pt-12 border-t border-crema-300 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left"
+    >
+      <div>
+        <p class="font-serif text-2xl text-salvia-900 mb-1">
+          ★★★★★ <span class="text-base text-warm-500 font-sans not-italic">4.9 de 5</span>
+        </p>
+        <p class="text-sm text-warm-500">
+          Basado en reseñas reales de clientes
+        </p>
+      </div>
+
+      <a
+        href="#contacto"
+        class="bg-salvia-500 text-crema-50 px-8 py-4 rounded-full font-semibold hover:bg-salvia-700 transition whitespace-nowrap"
+      >
+        Quiero pedir un turno
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- CONTACTO -->
+<section
+  id="contacto"
+  class="max-w-7xl mx-auto px-6 lg:px-12 py-24 border-t border-crema-300"
+>
+  <div class="text-center mb-16 max-w-3xl mx-auto">
+    <p class="text-sm uppercase tracking-widest text-salvia-500 font-semibold mb-4">
+      Hablemos
+    </p>
+
+    <h2 class="font-serif text-4xl md:text-5xl text-salvia-900 leading-[1.1] mb-6">
+      Estamos cerca cuando
+      <em class="text-terra-500 font-light italic">nos necesitás</em>.
+    </h2>
+
+    <p class="text-lg text-warm-500 leading-relaxed">
+      Escribinos por WhatsApp, llamanos o pasá por la clínica.
+      Nos encanta conocer a nuevos pacientes y a sus humanos.
+    </p>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+    <div class="space-y-8">
+      <div class="flex gap-5">
+        <div
+          class="w-12 h-12 rounded-full bg-salvia-100 flex items-center justify-center flex-shrink-0 text-xl"
+        >
+          📍
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-salvia-500 font-semibold mb-2">
+            Dirección
+          </p>
+          <p class="font-serif text-xl text-salvia-900 leading-tight mb-1">
+            Calle 50 entre 9 y 10
+          </p>
+          <p class="text-warm-500">La Plata, Buenos Aires</p>
+        </div>
+      </div>
+
+      <div class="flex gap-5">
+        <div
+          class="w-12 h-12 rounded-full bg-salvia-100 flex items-center justify-center flex-shrink-0 text-xl"
+        >
+          📞
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-salvia-500 font-semibold mb-2">
+            Teléfono
+          </p>
+          <a
+            href="tel:+5492215551234"
+            class="font-serif text-xl text-salvia-900 hover:text-terra-500 transition leading-tight block mb-1"
+          >
+            +54 9 221 555-1234
+          </a>
+          <p class="text-warm-500 text-sm">Atendemos en horario de clínica</p>
+        </div>
+      </div>
+
+      <div class="flex gap-5">
+        <div
+          class="w-12 h-12 rounded-full bg-salvia-100 flex items-center justify-center flex-shrink-0 text-xl"
+        >
+          ✉️
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-salvia-500 font-semibold mb-2">
+            Email
+          </p>
+          <a
+            href="mailto:hola@vetsanroque.com.ar"
+            class="font-serif text-xl text-salvia-900 hover:text-terra-500 transition leading-tight block mb-1"
+          >
+            hola@vetsanroque.com.ar
+          </a>
+          <p class="text-warm-500 text-sm">Te respondemos en menos de 24h</p>
+        </div>
+      </div>
+
+      <div class="flex gap-5">
+        <div
+          class="w-12 h-12 rounded-full bg-salvia-100 flex items-center justify-center flex-shrink-0 text-xl"
+        >
+          🕒
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-salvia-500 font-semibold mb-2">
+            Horarios
+          </p>
+          <ul class="space-y-1 text-warm-700">
+            <li>
+              <span class="font-semibold text-salvia-900">Lun a Vie</span> ·
+              <span class="text-warm-500">9-13 / 16-20</span>
+            </li>
+            <li>
+              <span class="font-semibold text-salvia-900">Sábados</span> ·
+              <span class="text-warm-500">9-13</span>
+            </li>
+            <li>
+              <span class="font-semibold text-salvia-900">Domingos</span> ·
+              <span class="text-warm-500">Cerrado</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-crema-300">
+        <a
+          href="https://wa.me/5492215551234?text=Hola%2C%20quiero%20pedir%20un%20turno"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 bg-salvia-500 text-crema-50 px-8 py-4 rounded-full font-semibold hover:bg-salvia-700 transition"
+        >
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-crema-50 border border-crema-300 rounded-2xl p-8 lg:p-10">
+      <p class="text-xs uppercase tracking-widest text-salvia-500 font-semibold mb-3">
+        O dejanos un mensaje
+      </p>
+
+      <h3 class="font-serif text-2xl text-salvia-900 leading-tight mb-6">
+        Completá el formulario y te respondemos pronto
+      </h3>
+
+      <iframe
+        data-tally-src="https://tally.so/embed/Y59zRN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        loading="lazy"
+        width="100%"
+        height="400"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Formulario de contacto - Veterinaria San Roque"
+        class="w-full"
+      ></iframe>
+    </div>
+  </div>
+
+  <div class="mt-16 rounded-2xl overflow-hidden border border-crema-300 shadow-lg">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.5801307365296!2d-57.954401123490996!3d-34.9169848741114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a2e630f55bb02d%3A0xe213a4c0b2f44e80!2sC.%2050%20708%20e%209%20y%2010%2C%20B1900%20La%20Plata%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1780799853270!5m2!1ses-419!2sar""
+      width="100%"
+      height="450"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Ubicación de Veterinaria San Roque"
+    ></iframe>
+  </div>
+</section>

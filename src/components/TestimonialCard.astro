@@ -1,0 +1,57 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  initial: string;
+  context?: string;
+  avatarColor?: "salvia" | "terra" | "warm";
+}
+
+const {
+  quote,
+  name,
+  initial,
+  context,
+  avatarColor = "salvia",
+} = Astro.props;
+
+const avatarColors = {
+  salvia: "bg-salvia-500 text-crema-50",
+  terra: "bg-terra-500 text-crema-50",
+  warm: "bg-warm-500 text-crema-50",
+};
+---
+
+<article
+  class="bg-crema-50 border border-crema-300 rounded-2xl p-8 flex flex-col h-full hover:border-salvia-500 hover:shadow-xl hover:shadow-salvia-900/5 transition-all duration-300"
+>
+  <div
+    class="font-serif text-7xl text-terra-400 leading-none mb-2 select-none"
+    aria-hidden="true"
+  >
+    "
+  </div>
+
+  <p
+    class="font-serif text-xl text-salvia-900 leading-relaxed mb-8 italic flex-1"
+  >
+    {quote}
+  </p>
+
+  <div class="flex items-center gap-4 pt-6 border-t border-crema-300">
+    <div
+      class={`w-12 h-12 rounded-full flex items-center justify-center font-serif text-xl ${avatarColors[avatarColor]}`}
+    >
+      {initial}
+    </div>
+
+    <div>
+      <p class="font-semibold text-warm-700">{name}</p>
+      {
+        context && (
+          <p class="text-sm text-warm-500">{context}</p>
+        )
+      }
+    </div>
+  </div>
+</article>

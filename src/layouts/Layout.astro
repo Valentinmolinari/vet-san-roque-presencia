@@ -1,0 +1,137 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Veterinaria San Roque · La Plata",
+  description = "18 años cuidando a las mascotas de las familias de La Plata. Consultas, vacunación, cirugías y urgencias.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-crema-100 font-sans text-warm-700 antialiased">
+    <header
+      class="sticky top-0 z-50 bg-crema-100/85 backdrop-blur-md border-b border-crema-300"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 lg:px-12 py-5 flex items-center justify-between"
+      >
+        <a href="/" class="flex items-center gap-2 group">
+          <span class="text-2xl">🐾</span>
+          <span
+            class="font-serif text-xl text-salvia-900 group-hover:text-salvia-700 transition"
+          >
+            San Roque
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-10">
+          <a href="#servicios" class="text-sm text-warm-700 hover:text-salvia-700 transition">
+            Servicios
+          </a>
+          <a href="#sobre" class="text-sm text-warm-700 hover:text-salvia-700 transition">
+            Sobre nosotros
+          </a>
+          <a href="#testimonios" class="text-sm text-warm-700 hover:text-salvia-700 transition">
+            Testimonios
+          </a>
+          <a href="#contacto" class="text-sm text-warm-700 hover:text-salvia-700 transition">
+            Contacto
+          </a>
+        </nav>
+
+        <a
+          href="#contacto"
+          class="bg-salvia-500 text-crema-50 px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-salvia-700 transition"
+        >
+          Pedir turno
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="bg-salvia-900 text-crema-100 mt-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+        <div class="grid md:grid-cols-3 gap-12 mb-12">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-2xl">🐾</span>
+              <span class="font-serif text-xl">San Roque</span>
+            </div>
+            <p class="text-sm leading-relaxed text-crema-200/80">
+              18 años cuidando a las mascotas de las familias de La Plata.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-widest text-terra-400 mb-4 font-semibold">
+              Contacto
+            </h4>
+            <ul class="space-y-2 text-sm text-crema-200/80">
+              <li>Calle 50 e/ 9 y 10, La Plata</li>
+              <li>+54 9 221 555-1234</li>
+              <li>hola@vetsanroque.com.ar</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-xs uppercase tracking-widest text-terra-400 mb-4 font-semibold">
+              Horarios
+            </h4>
+            <ul class="space-y-2 text-sm text-crema-200/80">
+              <li>Lunes a Viernes · 9 a 13 / 16 a 20</li>
+              <li>Sábados · 9 a 13</li>
+              <li>Domingos · Cerrado</li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-crema-100/15 pt-6 flex flex-col md:flex-row justify-between gap-4 text-xs text-crema-200/60"
+        >
+          <p>© 2026 Veterinaria San Roque · Todos los derechos reservados</p>
+          <p class="font-serif italic">Cuidamos a quienes te cuidan.</p>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/5492215551234?text=Hola%2C%20quiero%20pedir%20un%20turno%20para%20mi%20mascota"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 hover:bg-green-600 transition-all"
+      aria-label="Contactar por WhatsApp"
+    >
+      <span class="text-2xl">☎</span>
+    </a>
+        <script is:inline src="https://tally.so/widgets/embed.js"></script>
+  </body>
+</html>

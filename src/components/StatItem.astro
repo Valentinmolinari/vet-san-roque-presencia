@@ -1,0 +1,17 @@
+---
+interface Props {
+  number: string;
+  label: string;
+}
+
+const { number, label } = Astro.props;
+---
+
+<div>
+  <p class="font-serif text-5xl text-terra-500 leading-none mb-2">
+    {number}
+  </p>
+  <p class="text-sm text-warm-500 uppercase tracking-wider">
+    {label}
+  </p>
+</div>
